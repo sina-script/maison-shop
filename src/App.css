@@ -1,0 +1,303 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --cream: #f0e2ca;
+  --cream-light: #faf6ed;
+  --white: #fffefa;
+  --gold: #c9a65e;
+  --gold-light: #e9d4a7;
+  --sky: #c8e7f1;
+  --blue: #79b4cd;
+  --ocean: #37677d;
+  --gray: #a4aaa7;
+  --text: #38535e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream-light);
+  color: var(--text);
+}
+
+.main {
+  width: 100%;
+  min-height: 100vh;
+  padding: 65px 8% 35px;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #f0e2ca80,
+      transparent 40%
+    ),
+    var(--cream-light);
+}
+
+
+
+.collectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+
+  animation: fadeUp .8s ease both;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.collectionHeading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 65px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  margin-top: 15px;
+  color: var(--ocean);
+}
+
+.collectionHeading h1 i {
+  color: var(--gold);
+}
+
+.collectionNumber {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  padding-bottom: 10px;
+}
+
+
+
+.searchWrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  padding: 11px;
+
+  background: var(--white);
+  border: 1px solid #e8dfce;
+  border-radius: 17px;
+
+  margin-bottom: 25px;
+
+  box-shadow: 0 8px 30px #a88d6012;
+  transition: .35s;
+}
+
+.searchWrapper:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 10px 35px #c9a65e22;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 0 13px;
+}
+
+.searchInput > span {
+  font-size: 27px;
+  color: var(--gold);
+}
+
+.searchInput input {
+  border: none;
+  outline: none;
+  background: transparent;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--ocean);
+  font-size: 11px;
+}
+
+.searchInput input::placeholder {
+  color: #a7aaa5;
+}
+
+
+
+.searchWrapper button {
+  padding: 15px 23px;
+
+  border: none;
+  border-radius: 11px;
+
+  font-size: 9px;
+  letter-spacing: 1px;
+
+  transition: .3s;
+  cursor: default;
+}
+
+.clearButton {
+  background: var(--cream-light);
+  color: #89918f;
+}
+
+.clearButton:hover {
+  background: var(--sky);
+  color: var(--ocean);
+}
+
+.searchButton {
+  background: var(--ocean);
+  color: white;
+
+  box-shadow: 0 5px 15px #37677d22;
+}
+
+.searchButton:hover {
+  background: var(--gold);
+  color: white;
+  transform: translateY(-2px);
+}
+
+
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+
+  padding: 5px 0 28px;
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #9a9e99;
+}
+
+.filters span {
+  position: relative;
+  cursor: default;
+  transition: .3s;
+}
+
+.filters span::after {
+  content: "";
+  position: absolute;
+
+  width: 0;
+  height: 1px;
+
+  left: 0;
+  bottom: -7px;
+
+  background: var(--gold);
+  transition: width .3s ease;
+}
+
+.filters span:hover {
+  color: var(--ocean);
+}
+
+.filters span:hover::after {
+  width: 100%;
+}
+
+.filters .active {
+  color: var(--ocean);
+}
+
+.filters .active::after {
+  width: 100%;
+}
+
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@media (max-width: 850px) {
+  .main {
+    padding: 50px 5% 30px;
+  }
+}
+
+
+
+@media (max-width: 580px) {
+  .main {
+    padding: 45px 5% 25px;
+  }
+
+  .collectionHeading {
+    margin-bottom: 30px;
+  }
+
+  .collectionHeading h1 {
+    font-size: 44px;
+  }
+
+  .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1.8px;
+  }
+
+  .collectionNumber {
+    font-size: 8px;
+  }
+
+  .searchWrapper {
+    flex-wrap: wrap;
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .searchInput {
+    flex-basis: 100%;
+    min-height: 38px;
+  }
+
+  .searchWrapper button {
+    flex: 1;
+    padding: 14px 10px;
+  }
+
+  .filters {
+    gap: 17px;
+    font-size: 8px;
+  }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
