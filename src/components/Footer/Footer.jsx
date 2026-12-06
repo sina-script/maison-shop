@@ -7,7 +7,7 @@ function Footer() {
       <div className={styles.footerTop}>
         <div className={styles.brand}>
           <div className={styles.logo}>
-            maison<span>.</span>
+            Maison Shop
           </div>
 
           <p>Beautiful things. Beautiful living.</p>

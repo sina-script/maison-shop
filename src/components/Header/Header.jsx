@@ -7,7 +7,7 @@ function Header() {
     <header className={styles.header}>
 
       <div className={styles.logo}>
-        maison<span>.</span>
+        Maison Shop
       </div>
 
       <nav className={styles.nav}>

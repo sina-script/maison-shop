@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
@@ -7,7 +7,24 @@ import products from "./../data/products";
 import "./App.css";
 
 function App() {
-  const [productsList, setProductsList] = useState([...products]);
+  const [productsList, setProductsList] = useState([]);
+  const [showProductsList, setShowProductsList] = useState([...products]);
+  const [searchValue, setSearchValue] = useState("");
+
+  useEffect(() => {
+    const foundProducts = products.filter((product) => {
+      return product.title
+        .toLocaleLowerCase()
+        .includes(searchValue.toLocaleLowerCase());
+    });
+
+    setProductsList(foundProducts);
+  }, [searchValue]);
+
+  const clearSearch = () => {
+    setSearchValue("");
+    setShowProductsList([...products]);
+  };
 
   return (
     <div className="app">
@@ -17,28 +34,44 @@ function App() {
         <section className="collection">
           <div className="collectionHeading">
             <div>
-              <span className="eyebrow">✳ THE NEW COLLECTION — 2026</span>
+              <span className="eyebrow">THE NEW COLLECTION — 2026</span>
 
               <h1>
                 Simply <i>beautiful.</i>
               </h1>
             </div>
-
-            <span className="collectionNumber">01 — 06</span>
           </div>
 
           <div className="searchWrapper">
             <div className="searchInput">
               <span>⌕</span>
 
-              <input type="text" placeholder="Search something beautiful..." />
+              <input
+                type="text"
+                placeholder="Search something attractive..."
+                value={searchValue}
+                onChange={(event) => {
+                  setSearchValue(event.target.value);
+                }}
+                onKeyUp={(event) => {
+                  if (event.key == "Enter") {
+                    setShowProductsList(productsList);
+                  }
+                }}
+              />
             </div>
 
-            <button type="button" className="clearButton">
+            <button type="button" className="clearButton" onClick={clearSearch}>
               CLEAR
             </button>
 
-            <button type="button" className="searchButton">
+            <button
+              type="button"
+              className="searchButton"
+              onClick={() => {
+                setShowProductsList(productsList);
+              }}
+            >
               SEARCH ↗
             </button>
           </div>
@@ -52,7 +85,7 @@ function App() {
           </div>
 
           <section className="productGrid">
-            {productsList.map((product) => {
+            {showProductsList.map((product) => {
               return <Card key={product.id} {...product}></Card>;
             })}
           </section>

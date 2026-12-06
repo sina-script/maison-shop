@@ -11,15 +11,18 @@
   --color-cream-subtle: #fcfaf4;
 }
 
+
 .cardWrapper {
   perspective: 1400px;
-  width: 300px;
+  width: 100%;          
+  max-width: 320px;     
   height: 460px;
-  margin: 16px auto;
+  margin: 0 auto;       
   border-radius: 20px;
   transition: transform 0.4s ease;
   user-select: none;
 }
+
 
 .cardWrapper:hover {
   transform: translateY(-8px);
