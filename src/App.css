@@ -20,16 +20,20 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--cream-light);
   color: var(--text);
 }
 
-.main {
+.app {
   width: 100%;
   min-height: 100vh;
-  padding: 65px 8% 35px;
+  overflow: hidden;
 
   background:
     radial-gradient(
@@ -41,13 +45,25 @@ body {
 }
 
 
+.main {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+
+  padding: 60px 7% 75px;
+}
+
+.collection {
+  width: 100%;
+}
+
 
 .collectionHeading {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  margin-bottom: 35px;
 
+  margin-bottom: 35px;
   animation: fadeUp .8s ease both;
 }
 
@@ -63,6 +79,7 @@ body {
   font-size: clamp(42px, 5vw, 65px);
   font-weight: 500;
   letter-spacing: -2px;
+
   margin-top: 15px;
   color: var(--ocean);
 }
@@ -119,12 +136,12 @@ body {
 }
 
 .searchInput input {
+  width: 100%;
+  min-width: 0;
+
   border: none;
   outline: none;
   background: transparent;
-
-  width: 100%;
-  min-width: 0;
 
   color: var(--ocean);
   font-size: 11px;
@@ -168,7 +185,6 @@ body {
 
 .searchButton:hover {
   background: var(--gold);
-  color: white;
   transform: translateY(-2px);
 }
 
@@ -225,6 +241,18 @@ body {
 
 
 
+.productGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 26px 22px;
+  width: 100%;
+  align-items: stretch;
+}
+
+
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -239,9 +267,27 @@ body {
 
 
 
-@media (max-width: 850px) {
+@media (min-width: 1500px) {
   .main {
-    padding: 50px 5% 30px;
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+
+  .productGrid {
+    gap: 30px;
+  }
+}
+
+
+
+@media (max-width: 900px) {
+  .main {
+    padding: 50px 5% 60px;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 17px;
   }
 }
 
@@ -249,15 +295,15 @@ body {
 
 @media (max-width: 580px) {
   .main {
-    padding: 45px 5% 25px;
+    padding: 40px 5% 45px;
   }
 
   .collectionHeading {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
   }
 
   .collectionHeading h1 {
-    font-size: 44px;
+    font-size: 42px;
   }
 
   .eyebrow {
@@ -273,6 +319,7 @@ body {
     flex-wrap: wrap;
     border-radius: 14px;
     padding: 10px;
+    gap: 8px;
   }
 
   .searchInput {
@@ -288,6 +335,28 @@ body {
   .filters {
     gap: 17px;
     font-size: 8px;
+    padding-bottom: 24px;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 11px;
+  }
+}
+
+
+
+@media (max-width: 360px) {
+  .collectionHeading h1 {
+    font-size: 35px;
+  }
+
+  .productGrid {
+    gap: 12px 9px;
+  }
+
+  .filters {
+    gap: 12px;
   }
 }
 
@@ -299,5 +368,6 @@ body {
   *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

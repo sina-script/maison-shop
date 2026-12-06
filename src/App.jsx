@@ -1,63 +1,67 @@
+import React, { useState } from "react";
 
-import React from "react";
-import Header from "./components/Header/Header"
-import Footer from "./components/Footer/Footer"
+import Header from "./components/Header/Header";
+import Footer from "./components/Footer/Footer";
+import Card from "./components/Card/Card";
+import products from "./../data/products";
 import "./App.css";
 
-export default function App() {
+function App() {
+  const [productsList, setProductsList] = useState([...products]);
+
   return (
-    <>
-    <Header></Header>
-    <main className="main">
+    <div className="app">
+      <Header />
 
-      <div className="collectionHeading">
+      <main className="main">
+        <section className="collection">
+          <div className="collectionHeading">
+            <div>
+              <span className="eyebrow">✳ THE NEW COLLECTION — 2026</span>
 
-        <div>
-          <span className="eyebrow">
-            THE NEW COLLECTION — 2027
-          </span>
+              <h1>
+                Simply <i>beautiful.</i>
+              </h1>
+            </div>
 
-          <h1>
-            Simply <i>beautiful.</i>
-          </h1>
-        </div>
+            <span className="collectionNumber">01 — 06</span>
+          </div>
 
+          <div className="searchWrapper">
+            <div className="searchInput">
+              <span>⌕</span>
 
-      </div>
+              <input type="text" placeholder="Search something beautiful..." />
+            </div>
 
-      <div className="searchWrapper">
+            <button type="button" className="clearButton">
+              CLEAR
+            </button>
 
-        <div className="searchInput">
-          <span>⌕</span>
+            <button type="button" className="searchButton">
+              SEARCH ↗
+            </button>
+          </div>
 
-          <input
-            type="text"
-            placeholder="Search something beautiful..."
-          />
-        </div>
+          <div className="filters">
+            <span className="active">ALL PRODUCTS</span>
+            <span>FASHION</span>
+            <span>ACCESSORIES</span>
+            <span>LIFESTYLE</span>
+            <span>NEW ARRIVALS</span>
+          </div>
 
-        <button type="button" className="clearButton">
-          CLEAR
-        </button>
+          <section className="productGrid">
+            {productsList.map((product) => {
+              return <Card key={product.id} {...product}></Card>;
+            })}
+          </section>
+        </section>
+      </main>
 
-        <button type="button" className="searchButton">
-          SEARCH ↗
-        </button>
-
-      </div>
-
-      <div className="filters">
-        <span className="active">ALL PRODUCTS</span>
-        <span>FASHION</span>
-        <span>ACCESSORIES</span>
-        <span>LIFESTYLE</span>
-        <span>NEW ARRIVALS</span>
-      </div>
-
-      {/* PRODUCT COMPONENT GOES HERE */}
-
-    </main>
-    <Footer></Footer>
-    </>
+      <Footer />
+    </div>
   );
 }
+
+export default App;

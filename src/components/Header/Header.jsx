@@ -2,7 +2,7 @@
 import React from "react";
 import styles from "./Header.module.css";
 
-export default function Header() {
+function Header() {
   return (
     <header className={styles.header}>
 
@@ -28,3 +28,5 @@ export default function Header() {
     </header>
   );
 }
+
+export default Header;
