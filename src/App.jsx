@@ -8,23 +8,30 @@ import products from "./../data/products";
 import "./App.css";
 
 function App() {
-  const [productsList, setProductsList] = useState([]);
-  const [showProductsList, setShowProductsList] = useState([...products]);
+  const [productsList, setProductsList] = useState([...products]);
   const [searchValue, setSearchValue] = useState("");
 
-  useEffect(() => {
+  const handlerSearch = () => {
     const foundProducts = products.filter((product) => {
-      return product.title
-        .toLocaleLowerCase()
-        .includes(searchValue.toLocaleLowerCase());
+      return product.title.toLowerCase().includes(searchValue.toLowerCase());
     });
 
     setProductsList(foundProducts);
+  };
+
+  useEffect(() => {
+    const delaySearch = setTimeout(() => {
+      handlerSearch();
+    }, 500);
+
+    return () => {
+      clearTimeout(delaySearch);
+    };
   }, [searchValue]);
 
   const clearSearch = () => {
     setSearchValue("");
-    setShowProductsList([...products]);
+    setProductsList([...products]);
   };
 
   return (
@@ -54,26 +61,11 @@ function App() {
                 onChange={(event) => {
                   setSearchValue(event.target.value);
                 }}
-                onKeyUp={(event) => {
-                  if (event.key == "Enter") {
-                    setShowProductsList(productsList);
-                  }
-                }}
               />
             </div>
 
             <button type="button" className="clearButton" onClick={clearSearch}>
               CLEAR
-            </button>
-
-            <button
-              type="button"
-              className="searchButton"
-              onClick={() => {
-                setShowProductsList(productsList);
-              }}
-            >
-              SEARCH ↗
             </button>
           </div>
 
@@ -86,8 +78,8 @@ function App() {
           </div>
 
           <section className="productGrid">
-            {showProductsList.length ? (
-              showProductsList.map((product) => {
+            {productsList.length ? (
+              productsList.map((product) => {
                 return <Card key={product.id} {...product}></Card>;
               })
             ) : (

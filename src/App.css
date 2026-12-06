@@ -157,26 +157,18 @@ body {
 }
 
 .clearButton {
-  background: var(--cream-light);
-  color: #7d8885;
-}
-
-.clearButton:hover {
-  background: var(--sky);
-  color: var(--ocean);
-}
-
-.searchButton {
   background: var(--ocean);
   color: #ffffff;
   box-shadow: 0 4px 15px rgba(55, 103, 125, 0.25);
 }
 
-.searchButton:hover {
+.clearButton:hover {
   background: var(--gold);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(201, 166, 94, 0.35);
 }
+
+
 
 .filters {
   display: flex;
