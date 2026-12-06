@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import Card from "./components/Card/Card";
+import Empty from "./components/Empty/Empty";
 import products from "./../data/products";
 import "./App.css";
 
@@ -37,7 +38,7 @@ function App() {
               <span className="eyebrow">THE NEW COLLECTION — 2026</span>
 
               <h1>
-                Simply <i>beautiful.</i>
+                Simply <i>special.</i>
               </h1>
             </div>
           </div>
@@ -48,7 +49,7 @@ function App() {
 
               <input
                 type="text"
-                placeholder="Search something attractive..."
+                placeholder="Search something special..."
                 value={searchValue}
                 onChange={(event) => {
                   setSearchValue(event.target.value);
@@ -85,9 +86,13 @@ function App() {
           </div>
 
           <section className="productGrid">
-            {showProductsList.map((product) => {
-              return <Card key={product.id} {...product}></Card>;
-            })}
+            {showProductsList.length ? (
+              showProductsList.map((product) => {
+                return <Card key={product.id} {...product}></Card>;
+              })
+            ) : (
+              <Empty></Empty>
+            )}
           </section>
         </section>
       </main>
